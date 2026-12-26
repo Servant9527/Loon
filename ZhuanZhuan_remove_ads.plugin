@@ -1,30 +1,30 @@
 #!name=转转去广告
 #!desc=移除开屏广告、应用内悬浮窗、信息流推广、商品推荐、首页弹窗，精简我的页面。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/ZhuanZhuan.png
-#!category=去广告
-#!date=2026-12-26 11:42
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Mitm]
 hostname =  app.zhuanzhuan.com
 
 [Rewrite]
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/getOpenScreen$ mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getwindvanecardv2$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getwindvanecardv2$ mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/popwindow\/getallpopwin\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/zzbmlogic\/queryFrontPageWindowInfo\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/subscribehotrecommend$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptuserlogic\/subscribehotrecommend$ mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ptsimpleshow\/recommendbymyloveinfo\? mock-response-body data-type=text data="{\"respCode\":0,\"errorMsg\":\"null\",\"errMsg\":\"\"}" status-code=200
 
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/footprintsamerecommend\? mock-response-body data-type=text data="{\"respCode\":0,\"errorMsg\":\"\",\"errMsg\":\"\"}" status-code=200
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zzopen\/ypmall\/listData$ mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzusercenter\/myprofilevariouscards$ mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\? mock-response-body data-type=text data="{\"respCode\":0,\"respData\":{},\"errorMsg\":\"\",\"errMsg\":\"\"}" status-code=200
 

@@ -1,7 +1,7 @@
 #!name=router.com
 #!desc=Access the router at router.com（Surge 官方内置模块的 Loon 版：将 router.com 映射到路由器 IP 并直连，路由器 IP 按自己网络在参数里改）。（2026-12-26 00:49 更新）
-#!date=2026-12-27 01:39
-#!category=功能增强
+#!date=2026-12-27 01:41
+#!tag=功能增强
 
 [Host]
 router.com = 

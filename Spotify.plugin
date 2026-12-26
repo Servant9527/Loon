@@ -1,7 +1,7 @@
 #!name=Spotify会员解锁(>=iOS15)
 #!desc=2026.12.03 适配 Spotify 9.1.98 Nebula/Remote Config 接口，会员配置、首页与播放页去广告，集成歌词补全和双语翻译（2026-12-26 00:49 更新）
-#!category=功能增强
-#!date=2026-12-27 01:39
+#!tag=功能增强
+#!date=2026-12-27 01:41
 #!version=2026.12.03
 
 [Rule]
@@ -25,4 +25,4 @@ http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::4
 http-response ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ requires-body=true, binary-body-mode=true, max-size=0, script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/Spotify-proto.js
 
 [Mitm]
-hostname = spclient.wg.spotify.com, *spclient.spotify.com, *-spclient.wg.spotify.com
+hostname = spclient.wg.spotify.com, *.spclient.spotify.com, *-spclient.wg.spotify.com

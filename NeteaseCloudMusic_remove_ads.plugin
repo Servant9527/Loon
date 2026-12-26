@@ -1,8 +1,8 @@
 #!name=网易云音乐去广告
 #!desc=过滤网易云音乐广告，并允许自定义界面。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/NeteaseCloudMusic.png
-#!category=去广告
-#!date=2026-12-27 01:39
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Argument]
 MY=switch, false, true, tag=[隐藏底栏]漫游标签, desc=

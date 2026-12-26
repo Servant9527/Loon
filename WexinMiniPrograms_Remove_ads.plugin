@@ -1,8 +1,8 @@
 #!name=微信小程序去广告
 #!desc=收录常用小程序的去广告，作者署名在插件内。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/WeixinMiniPrograms.png
-#!category=去广告
-#!date=2026-12-26 19:02
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Script]
 http-response (?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/design\/homePage-Config script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/kff.js, requires-body=true
@@ -42,27 +42,27 @@ response if ${url} ~= /^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserIn
 response if ${url} ~= /^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\?/i then response.json.delete("data.request.number.servicehallOperList")
 response if ${url} ~= /^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\?/i then response.json.delete("data.request.number.markSeat.servicehallFuncList")
 response if ${url} ~= /^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserInfo\?/i then response.json.delete("data.request.number.servicehallFuncList")
-(?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/advertising\/ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/advertising\/ mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/webapi\.qmai\.cn\/web\/cmk-center\/marketing\/canvas\/advert-reach mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/images\.qmai\.cn\/s214925\/2023 mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/images\.qmai\.cn\/s214925\/2023 mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/creditcardapp\.bankcomm\.com\/cnsvPmpaMdbcardWeb\/page\/getGuidePageAds mock-response-body data-type=text data="" status-code=404
 
 (?i)^https:\/\/mbmodule-openapi\.paas\.cmbchina\.com\/graphic\/v2\/module\/graphic mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/modulesAggregated\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/modulesAggregated\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/getHomeLiveInfo$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/api\/v2\/clientPage\/getHomeLiveInfo$ mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/dsp\.fcbox\.com\/adSearch\/ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/dsp\.fcbox\.com\/adSearch\/ mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/webchatapp\.fcbox\.com\/post\/suggestion\/query$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/webchatapp\.fcbox\.com\/post\/suggestion\/query$ mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/v2\/infoWithItems$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/v2\/infoWithItems$ mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/info$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/webchatapp\.fcbox\.com\/fcboxactivityweb\/marketingEntrance\/info$ mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/app\.95504\.net\/app\/json\/page_ad\/initPageAd\?ver= mock-response-body data-type=text data="" status-code=404
 
@@ -80,63 +80,63 @@ response if ${url} ~= /^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserIn
 
 (?i)^https:\/\/sauron-report\.yonghuivip\.com\/collect mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/res\.pizzahut\.com\.cn\/CRM mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/res\.pizzahut\.com\.cn\/CRM mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/hotActivity mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.mcd\.cn\/bff\/portal\/home\/hotActivity mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/popup mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/popup mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/banner mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/banner mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/global mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/3pp\.starbucks\.com\.cn\/wxmem\/index\/global mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wechat-api\.i-xiaoma\.com\.cn\/app\/v1\/bus\/wechat\/content mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wechat-api\.i-xiaoma\.com\.cn\/app\/v1\/bus\/wechat\/content mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/marketing mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/marketing mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/page\/advertising mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/apiproxy\.zuche\.com\/resource\/carrctapi\/home\/page\/advertising mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/miniprogram\.ishansong\.com\/cms\/faq\/query mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/miniprogram\.ishansong\.com\/cms\/faq\/query mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/ads\.ishansong\.com\/advert mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/ads\.ishansong\.com\/advert mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/ump\.ems\.com\.cn\/mailAd$ mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/minicap\.caocaokeji\.cn\/advert-bss\/pullAdvert mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/r2\.gzyct\.com\/qrcode\/advert mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/r2\.gzyct\.com\/qrcode\/advert mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/applets\.jtexpress\.com\.cn mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/applets\.jtexpress\.com\.cn mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/api\.hellobike\.com\/api\?adx mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.hellobike\.com\/api\?adx mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/api\.kuaidihelp\.com\/g_order_core\/v2\/mina\/User\/getBannerList mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.kuaidihelp\.com\/g_order_core\/v2\/mina\/User\/getBannerList mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wxproj\.seeyouyima\.com\/data\/today_tips mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wxproj\.seeyouyima\.com\/data\/today_tips mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/suyun-guest\.daojia\.com\/api\/kuaigou\/banjia\/review mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/suyun-guest\.daojia\.com\/api\/kuaigou\/banjia\/review mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/ne\.gdsz\.sinopec\.com\/gateway\/api\/omp\/mt\/appAdvertising mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/ne\.gdsz\.sinopec\.com\/gateway\/api\/omp\/mt\/appAdvertising mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/qapi\.huolala\.cn\/ads mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/qapi\.huolala\.cn\/ads mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/qapi\.huolala\.cn\/home_new_user mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/qapi\.huolala\.cn\/home_new_user mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/qapi\.huolala\.cn\/get_service_list mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/qapi\.huolala\.cn\/get_service_list mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/appuser-static\.huolala\.cn\/imgs mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/appuser-static\.huolala\.cn\/imgs mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/apis\.alenable\.com\/mall\/v1\/api\/mall\/skin\/user\/get mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/apis\.alenable\.com\/mall\/v1\/api\/mall\/skin\/user\/get mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/apis\.alenable\.com\/ycx\/v1\/api\/adPut mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/apis\.alenable\.com\/ycx\/v1\/api\/adPut mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/dock\.tenchii\.com\/DockCard\/api\/mini\/card\/list mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/dock\.tenchii\.com\/DockCard\/api\/mini\/card\/list mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/customer-app\.sto\.cn\/api\/app\/banner\/banner mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/customer-app\.sto\.cn\/api\/app\/banner\/banner mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/sto-customer-app\.oss-cn-shanghai\.aliyuncs\.com\/images mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/sto-customer-app\.oss-cn-shanghai\.aliyuncs\.com\/images mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/supplier-api\.imdada\.cn\/fe\/public\/ad\/spot\?forwardServiceName=growth-activity mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/supplier-api\.imdada\.cn\/fe\/public\/ad\/spot\?forwardServiceName=growth-activity mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/hdgateway\.zto\.com\/getApolloConfig mock-response-body data-type=text data="" status-code=404
 
@@ -148,15 +148,15 @@ response if ${url} ~= /^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserIn
 
 (?i)^https:\/\/fscdn\.zto\.com\/fs1 mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/mobile-api\.imlaidian\.com\/api\/args mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/mobile-api\.imlaidian\.com\/api\/args mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wxs-weixin\.sd\.zhumanggroup\.com\/api\/v2\/ad mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wxs-weixin\.sd\.zhumanggroup\.com\/api\/v2\/ad mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/s\.jiediankeji\.com\/adv mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/s\.jiediankeji\.com\/adv mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/smarket\.dian\.so mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/smarket\.dian\.so mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/file\.dian\.so\/c\/leto mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/file\.dian\.so\/c\/leto mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/aag\.enmonster\.com\/apa\/index\/advert\/skin mock-response-body data-type=text data="" status-code=404
 
@@ -164,107 +164,107 @@ response if ${url} ~= /^https:\/\/chong\.qq\.com\/tws\/usernumberinfo\/GetUserIn
 
 (?i)^https:\/\/api-marketing\.zhinengxiyifang\.cn\/api\/v2\/cloudcode\/wechat\/bid mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/api\.songguo7\.com\/(\w{3})?mp\/v2\/misc\/(toast|user_operate_info|unlock_without_order|unlock_operate_info) mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.songguo7\.com\/(\w{3})?mp\/v2\/misc\/(toast|user_operate_info|unlock_without_order|unlock_operate_info) mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/ccmsupport-sz\.tenpay\.com\/cgi-bin\/common\/ccm_page_element.cgi mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/tm-api\.pin-dao\.cn\/home\/api\/index\/activeConfig\/v2 mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/tm-api\.pin-dao\.cn\/home\/api\/index\/activeConfig\/v2 mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/tm-api\.pin-dao\.cn\/home\/api\/resource\/config\/homeBannerNodes mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/tm-api\.pin-dao\.cn\/home\/api\/resource\/config\/homeBannerNodes mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/api-fouth-mem\.huazhu\.com\/api\/rights\/bannerList mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api-fouth-mem\.huazhu\.com\/api\/rights\/bannerList mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wxapp\.bestwehotel\.com\/gw3\/app-mini\/trip-hotel-banner\/activity\/getActivityInfo mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wxapp\.bestwehotel\.com\/gw3\/app-mini\/trip-hotel-banner\/activity\/getActivityInfo mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.bthhotels\.com\/miniapp\/weixin\/v1\/home\/index_banner mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.bthhotels\.com\/miniapp\/weixin\/v1\/home\/index_banner mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/app\.homeinns\.com\/api\/v6\/indexs mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.homeinns\.com\/api\/v6\/indexs mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/app\.homeinns\.com\/api\/v5\/local mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.homeinns\.com\/api\/v5\/local mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/app\.homeinns\.com\/api\/v5\/index mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/app\.homeinns\.com\/api\/v5\/index mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/mxsa\.mxbc\.net\/api\/v1\/adinfo\/adplace\/query mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/mxsa\.mxbc\.net\/api\/v1\/adinfo\/adplace\/query mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=cms\.htw\.delivery mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.combineHomepageInfo mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.combineHomepageInfo mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.mallRecommend mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/htwkop\.xiaojukeji\.com\/gateway\?api=hm\.fa\.mallRecommend mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/mina\/systemSetting mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/lawsonapi\.yorentown\.com\/area\/sh-lawson\/app\/v1\/mina\/systemSetting mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/plt\.yorentown\.com\/pltapp\/v1\/banner mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/plt\.yorentown\.com\/pltapp\/v1\/banner mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/member\.lxjchina\.com\.cn\/mini-server\/home\/page\/banner mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/member\.lxjchina\.com\.cn\/mini-server\/home\/page\/banner mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/cbd-gateway-service-applets\.hualala\.com\/arch\/api\/banner\/QueryBannerImgList mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/cbd-gateway-service-applets\.hualala\.com\/arch\/api\/banner\/QueryBannerImgList mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/alittle-tea\.oss-cn-shanghai\.aliyuncs\.com\/images\/platform\/alittle mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/alittle-tea\.oss-cn-shanghai\.aliyuncs\.com\/images\/platform\/alittle mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/app\/mdm\/index\/listAdv\?types mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.prod\.dj\.mstand\.cn\/scrm\/app\/mdm\/index\/listAdv\?types mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/gw-passenger-wap\.01zhuanche\.com\/gw-passenger-wap\/zhuanche-passenger-token\/commonSkipToken\/common\/getAdList mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/gw-passenger-wap\.01zhuanche\.com\/gw-passenger-wap\/zhuanche-passenger-token\/commonSkipToken\/common\/getAdList mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/www\.deppon\.com\/gwapi\/memberService\/eco\/member\/grade\/commonInterface mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/www\.deppon\.com\/gwapi\/memberService\/eco\/member\/grade\/commonInterface mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/passengerapi\.saicmobility\.com\/(ad\/requestAd|pay\/v1\/queryOpenedCouponPackages) mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/passengerapi\.saicmobility\.com\/(ad\/requestAd|pay\/v1\/queryOpenedCouponPackages) mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/passenger\.t3go\.cn\/passenger-activity-api\/notoken\/api\/v1\/resource\/getSource mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/passenger\.t3go\.cn\/passenger-activity-api\/notoken\/api\/v1\/resource\/getSource mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/tripAds mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/m\.ctrip\.com\/restapi\/soa2\/13916\/tripAds mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/m\.ctrip\.com\/restapi\/soa2\/12673\/queryWeChatHotEvent mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/m\.ctrip\.com\/restapi\/soa2\/12673\/queryWeChatHotEvent mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/ad\.maoyan\.com\/api\/position\/detail mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/ad\.maoyan\.com\/api\/position\/detail mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/api\/mobile\/(hotMatchList|eSportsIps) mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/api\/mobile\/(hotMatchList|eSportsIps) mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/vod-movie\.maoyan\.com\/vod\/video\/onlineMovies\.json mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/vod-movie\.maoyan\.com\/vod\/video\/onlineMovies\.json mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/movie\/wonderShow mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/movie\/wonderShow mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/calendar\/0 mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/calendar\/0 mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/rob\/main mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/performances\/rob\/main mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/celebrityBasicList\/query mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/celebrityBasicList\/query mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/recommend\/performances mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/recommend\/performances mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/api\.maoyan\.com\/sns\/common\/feed\/channel\/v2\/list\.json mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.maoyan\.com\/sns\/common\/feed\/channel\/v2\/list\.json mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/detail mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.maoyan\.com\/maoyansh\/myshow\/ajax\/ad\/detail mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/mkt-gateway\.tuhu\.cn\/mkt-scene-marketing-service\/api\/scene\/queryScheme mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/2\?cid= mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/2\?cid= mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/4\?cid= mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.hengdianfilm\.com\/\/cinema\/queryAvailableBannerInfo\/4\?cid= mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/tbgapplet\.carlsberg\.asia\/tuborg\/banner\/(loading|index) mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/tbgapplet\.carlsberg\.asia\/tuborg\/banner\/(loading|index) mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/api\.pinduoduo\.com\/api\/ktt_gateway\/activity\/feeds\/personal_home_page\/ mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/operation-platform\/info-flow-adver\/query mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/as\.xiaojukeji\.com\/ep\/as\/conf\?ns=daijia-front&name= mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/as\.xiaojukeji\.com\/ep\/as\/conf\?ns=daijia-front&name= mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/daijia\.kuaidadi\.com\/gateway\?api=prado\.cms\.delivery\.batch&apiVe mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/daijia\.kuaidadi\.com\/gateway\?api=prado\.cms\.delivery\.batch&apiVe mock-response-body data-type=json data="{}" status-code=200
 
 (?i)^https:\/\/api\.szbgcx\.cn\/account\/adv\/ mock-response-body data-type=text data="" status-code=404
 
-(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/qrCode\/getAdvInfo$ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/qrCode\/getAdvInfo$ mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/tourism\/tourismBase\/api\/scenic\/getThemeProduct? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/tourism\/tourismBase\/api\/scenic\/getThemeProduct? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/carService\/getCivilzedSlogan mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/mobile\.12306\.cn\/wxxcx\/openplatform-inner\/miniprogram\/wifiapps\/appFrontEnd\/v2\/lounge\/open-smooth-common\/carService\/getCivilzedSlogan mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.online-cmcc\.cn\/contactpoint\/customer\/api\/list\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.online-cmcc\.cn\/contactpoint\/customer\/api\/list\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/wx\.10086\.cn\/qwhdhub\/activity\/info mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/wx\.10086\.cn\/qwhdhub\/activity\/info mock-response-body data-type=json data="{}" status-code=200
 
 [Rule]
 DOMAIN,wxsnsdy.wxs.qq.com,REJECT

@@ -1,8 +1,8 @@
 #!name=Biliverse增强
 #!desc = 哔哩哔哩：增强模式\n中国站功能增强及UI自定义
 #!icon = https://cdn.jsdelivr.net/gh/Biliverse/Enhanced@main/src/assets/icon_rounded.png
-#!category=功能增强
-#!date=2026-12-27 01:05
+#!tag=功能增强
+#!date=2026-12-27 01:41
 #!version = 0.6.2
 
 [Script]

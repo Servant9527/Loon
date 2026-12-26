@@ -1,8 +1,8 @@
 #!name=京东去广告
 #!desc=移除京东开屏广告，精简我的页面产品推广。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/JD.png
-#!category=去广告
-#!date=2026-12-26 18:51
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Script]
 http-response (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome) script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/JD_remove_ads.js, requires-body=true
@@ -11,12 +11,12 @@ http-response (?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(delive
 hostname =  api.m.jd.com
 
 [Rewrite]
-response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDMessage\",\"socketmonitor\"]) // {}) | has(\"isSocketEstablishedAhead\")) then (setpath([\"data\",\"JDMessage\",\"socketmonitor\",\"isSocketEstablishedAhead\"]; 0)) else . end")
-response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDMessage\",\"socketmonitor\"]) // {}) | has(\"isSocketReport\")) then (setpath([\"data\",\"JDMessage\",\"socketmonitor\",\"isSocketReport\"]; 0)) else . end")
-response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDHttpToolKit\",\"httpdns\"]) // {}) | has(\"httpdns\")) then (setpath([\"data\",\"JDHttpToolKit\",\"httpdns\",\"httpdns\"]; 0)) else . end")
-(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) mock-response-body data-type=json data="{}" status-code=200
 
 [Rule]
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?",REJECT
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDMessage\",\"socketmonitor\"]) // {}) | has(\"isSocketEstablishedAhead\")) then (setpath([\"data\",\"JDMessage\",\"socketmonitor\",\"isSocketEstablishedAhead\"]; 0)) else . end")
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDMessage\",\"socketmonitor\"]) // {}) | has(\"isSocketReport\")) then (setpath([\"data\",\"JDMessage\",\"socketmonitor\",\"isSocketReport\"]; 0)) else . end")
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDHttpToolKit\",\"httpdns\"]) // {}) | has(\"httpdns\")) then (setpath([\"data\",\"JDHttpToolKit\",\"httpdns\",\"httpdns\"]; 0)) else . end")

@@ -1,8 +1,8 @@
 #!name=百度贴吧去广告
 #!desc=移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。（2026-12-16 10:28:33 更新）（2026-12-17 21:33 更新）（2026-12-26 11:38 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Tieba.png
-#!category=去广告
-#!date=2026-12-26 23:40
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Rule]
 DOMAIN,180.76.76.200,REJECT
@@ -29,14 +29,14 @@ response if ${url} ~= /^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/f\/frs\/thr
 response if ${url} ~= /^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/f\/pb\/(pic)?page/i then response.json.jq("(if .recom_ala_info?.live_id then .recom_ala_info = null else . end) | (if .post_list then .post_list |= map(if .outer_item then .outer_item = null else . end) else . end) | (if .banner_list?.app then .banner_list.app |= map(if .goods_info then .goods_info = [] else . end) else . end) | (if .banner_list?.pb_banner_ad?.goods_info then .banner_list.pb_banner_ad.goods_info = [] else . end)")
 response if ${url} ~= /^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/f\/excellent\/personalized/i then response.json.jq("(if .banner_list?.app then .banner_list.app |= map(if .goods_info then .goods_info = [] else . end) else . end) | (if .thread_list then .thread_list |= map(select((.ala_info | not) and (.video_info | not) and (.is_ad | not) and (.ad_info | not) and (.goods_info | not))) else . end) | (if .live_answer then .live_answer = null else . end)")
 response if ${url} ~= /^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/f\/frs\/generalTabList/i then response.json.jq("(if .app_list then .app_list |= map(if .goods_info then .goods_info = [] else . end) else . end)")
-^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/ad\/getFeedAd|b\/ad\/adBid) mock-response-body data-type=text data="{}" status-code=200
-^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/tiebaads\/ mock-response-body data-type=text data="{}" status-code=200
-^https:\/\/tieba\.baidu\.com\/c\/f\/member\/getMemberPopups$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/forum\/getInterestClassList$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/search\/discover$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/tieba\.baidu\.com\/c\/f\/forum\/getForumAlbum$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^http:\/\/c\.tieba\.baidu\.com\/c\/f\/forum\/hotforum$ mock-response-body data-type=text data="{}" status-code=200
+^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/ad\/getFeedAd|b\/ad\/adBid) mock-response-body data-type=json data="{}" status-code=200
+^https:\/\/(tiebac|c\.tieba)\.baidu\.com\/tiebaads\/ mock-response-body data-type=json data="{}" status-code=200
+^https:\/\/tieba\.baidu\.com\/c\/f\/member\/getMemberPopups$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/forum\/getInterestClassList$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https?:\/\/tiebac\.baidu\.com\/c\/f\/search\/discover$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https?:\/\/tieba\.baidu\.com\/c\/f\/search\/discover$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/tieba\.baidu\.com\/c\/f\/forum\/getForumAlbum$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^http:\/\/c\.tieba\.baidu\.com\/c\/f\/forum\/hotforum$ mock-response-body data-type=json data="{}" status-code=200
 
 [Script]
 http-response ^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/c\/(f\/excellent\/personalized|f\/frs\/page|b\/ad\/adBid|f\/ad\/getFeedAd|f\/pb\/page|f\/frs\/threadlist|f\/frs\/generalTabList)\?cmd requires-body=1,binary-body-mode=1,max-size=-1,script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/Tieba_tieba-proto.js,argument=per_filter_video_thread=

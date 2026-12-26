@@ -1,8 +1,8 @@
 #!name=IT之家去广告
 #!desc=过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/IThome.png
-#!category=去广告
-#!date=2026-12-27 01:39
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Argument]
 removePinnedArticles = switch, false, true, tag=移除置顶文章, desc=启用后将移除置顶文章

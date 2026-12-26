@@ -1,7 +1,6 @@
 #!name=TestFlight直连
 #!desc=TestFlight 相关域名直连，解决开 Surge 时 TestFlight 无法加载/地区不可用问题
-#!date=2026-12-26 18:49
-#!category=功能增强
+#!tag=工具
 
 [Rule]
 DOMAIN-SUFFIX,testflight.apple.com,DIRECT

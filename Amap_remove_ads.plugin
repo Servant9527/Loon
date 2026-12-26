@@ -1,8 +1,8 @@
 #!name=高德地图去广告
 #!desc=移除开屏广告、首页推荐、搜索推荐、打车广告、地点推荐及广告，精简我的页面。（2026-12-26 00:49 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Amap.png
-#!category=去广告
-#!date=2026-12-27 01:40
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Rewrite]
 response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\?/i then response.json.delete(["data.adStatementConfig", "data.adCustomerRetainArchitecture", "data.adImEntryConfig", "data.adVenueConfig", "data.adPerfSwitch", "data.EndNaviC3AdCard", "data.infoCpcReport", "data.hotsaleConfig", "data.marketing_resource_config", "data.coupon_risk_asac", "data.commonCouponSceneLog", "data.sug_coupon_opt", "data.giftEntryConfig", "data.splashscreen", "data.SplashScreenControl", "data.splashview_config", "data.feedback_banner", "data.TrainOrderBanner", "data.nearby_business_popup", "data.shortcut_popup_frequency", "data.tel_retention_popup", "data.hotel_activity", "data.taxi_activity", "data.hotel_privilege", "data.sportsActivityConfig", "data.activity_qingke_contry_control", "data.920bestwishes", "data.custom_consultdata.widget_guide", "data.free_ride", "data.homepage_resource_config", "data.home_message_guide", "data.hotel_tipsicon", "data.sur_bar", "data.nearby_map_entry_guide", "data.comment_info", "data.small_biz_index", "data.small_biz_fun", "data.setpagesearch", "data.wallet"])
@@ -19,13 +19,13 @@ response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/shield\/scene\/recommend\?/
 response if ${url} ~= /^https:\/\/info\.amap\.com\/ws\/shield\/search_business\/process\/middleLayer\/sug\?/i then response.json.jq(".tip_list |= map(select(.tip.task_tag == \"common_content_general\" or .tip.task_tag == \"sp\"))")
 response if ${url} ~= /^https:\/\/info\.amap\.com\/ws\/shield\/search\/poi\/detail\?/i then response.json.delete(["data.modules.combineReviews", "data.write_comment.btnRightTag", "data.modules.combineReviews", "data.write_comment.title"])
 response if ${url} ~= /^https:\/\/m5\.amap\.com\/ws\/smartui\/near_recommend\?/i then response.json.delete("data.operation_activity")
-(?i)^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-assets\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/m5\.amap\.com\/ws\/info_bff\/rankingCard\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/m5\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-assets\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/m5\.amap\.com\/ws\/faas\/amap-navigation\/main-page-aiqs\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/ai\.amap\.com\/v1\/ai_rec\/home_qs\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/m5-zb\.amap\.com\/ws\/promotion-web\/resource(\/home)?\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/m5\.amap\.com\/ws\/info_bff\/rankingCard\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/m5\.amap\.com\/ws\/shield\/search_business\/process\/marketingOperationStructured\? mock-response-body data-type=json data="{}" status-code=200
 
 [Mitm]
 hostname = m5.amap.com, ai.amap.com, m5-zb.amap.com, center.amap.com, sns.amap.com, info.amap.com

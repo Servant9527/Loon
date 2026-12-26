@@ -1,8 +1,8 @@
 #!name=知乎去广告
 #!desc=移除HTTPDNS和QUIC传输配置，移除开屏广告、信息流广告、回答页广告，移除回答页下的相关回答、专栏卡片及圈子卡片，移除直答页面推荐知识库和提问推荐，移除评论区评论氛围满意度调查，精简首页顶部标签及我的页面。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）（2026-12-26 11:38 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Zhihu.png
-#!category=去广告
-#!date=2026-12-26 13:38
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Rule]
 DOMAIN,118.89.204.198,REJECT
@@ -31,21 +31,21 @@ response if ${url} ~= /^https:\/\/api\.zhihu\.com\/people\/self$/i then response
 response if ${url} ~= /^https?:\/\/appcloud2\.zhihu\.com\/v3\/config/i then response.json.jq("if .config?.zhcnh_thread_sync?.ZHBackUpIP_Switch_Open == \"1\" then .config.zhcnh_thread_sync.ZHBackUpIP_Switch_Open = \"0\" else . end")
 response if ${url} ~= /^https?:\/\/www\.zhihu\.com\/api\/v4\/answers\/\d+\/recommendations/i then response.json.jq(".paging = null | .data = null")
 response if ${url} ~= /^https?:\/\/www\.zhihu\.com\/api\/v4\/articles\/\d+\/recommendation/i then response.json.delete(["ad_info"])
-(?i)^https:\/\/api\.zhihu\.com\/ad-style-service\/request$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/banners_v\d\/app_float_corner\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/next-render\?id=\d+&type=answer mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/answer\/\d+\/bottom-v\d$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/related_recommend\/feed\/waterfall\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/search\/preset_words\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/search\/related_queries\/question\/\d+$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/knowledge\/square\/categories\/feeds\?categoryId=1%7D$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/ai_chat\/guidance$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/show$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/www\.zhihu\.com\/api\/v\d\/members\/homepage_card$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/people\/homepage_entry_v\d$ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/kvip\/right\/my_card\? mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card\/v\d\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/ad-style-service\/request$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/banners_v\d\/app_float_corner\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/next-render\?id=\d+&type=answer mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/commercial_api\/answer\/\d+\/bottom-v\d$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/related_recommend\/feed\/waterfall\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/search\/preset_words\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/search\/related_queries\/question\/\d+$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/knowledge\/square\/categories\/feeds\?categoryId=1%7D$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/zhida\.zhihu\.com\/ai_ingress\/ai_chat\/guidance$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/content-distribution-core\/bubble\/common\/show$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/www\.zhihu\.com\/api\/v\d\/members\/homepage_card$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/people\/homepage_entry_v\d$ mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/kvip\/right\/my_card\? mock-response-body data-type=json data="{}" status-code=200
+(?i)^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card\/v\d\? mock-response-body data-type=json data="{}" status-code=200
 
 [Mitm]
 hostname = m-cloud.zhihu.com, api.zhihu.com, www.zhihu.com, page-info.zhihu.com, zhida.zhihu.com, appcloud2.zhihu.com

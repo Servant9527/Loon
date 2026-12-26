@@ -1,15 +1,15 @@
 #!name=JD
 #!desc=京东合集：去广告+比价
 #!author=Servant9527
-#!category=去广告
-#!date=2026-12-26 22:17
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Rule]
 URL-REGEX,"^http:\/\/\w{32}\.jddebug\.com\/diagnose\?",REJECT
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
 
 [Rewrite]
-(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(searchBoxWord|stationPullService|uniformRecommend[06]) mock-response-body data-type=json data="{}" status-code=200
 response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDMessage\",\"socketmonitor\"]) // {}) | has(\"isSocketEstablishedAhead\")) then (setpath([\"data\",\"JDMessage\",\"socketmonitor\",\"isSocketEstablishedAhead\"]; 0)) else . end")
 response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDMessage\",\"socketmonitor\"]) // {}) | has(\"isSocketReport\")) then (setpath([\"data\",\"JDMessage\",\"socketmonitor\",\"isSocketReport\"]; 0)) else . end")
 response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=basicConfig/i then response.json.jq("if ((getpath([\"data\",\"JDHttpToolKit\",\"httpdns\"]) // {}) | has(\"httpdns\")) then (setpath([\"data\",\"JDHttpToolKit\",\"httpdns\",\"httpdns\"]; 0)) else . end")

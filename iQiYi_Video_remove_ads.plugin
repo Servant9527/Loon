@@ -1,22 +1,22 @@
 #!name=爱奇艺去广告
 #!desc=移除开屏广告、焦点图广告、瀑布流广告、搜索页面广告、移除青少年弹窗，精简底栏和我的页面。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/iQiYi_Video.png
-#!category=去广告
-#!date=2026-12-27 01:38
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Mitm]
 hostname = *.iqiyi.com, cache.video.iqiyi.com, data.video.iqiyi.com
 
 [Rewrite]
-(?i)^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https?:\/\/act\.vip\.iqiyi\.com\/interact\/api\/v2\/show\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https?:\/\/iface2\.iqiyi\.com\/ivos\/interact\/video\/data\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https?:\/\/iface2\.iqiyi\.com\/video\/3\.0\/v_interface_proxy\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https?:\/\/iface2\.iqiyi\.com\/views_pop\/3\.0\/pop_control\? mock-response-body data-type=json data="{}" status-code=200
 
 [Rule]
 IP-CIDR,103.44.59.54/32,REJECT,no-resolve

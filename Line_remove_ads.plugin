@@ -1,8 +1,8 @@
 #!name=Line去广告
 #!desc=移除Line各类广告
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Line.png
-#!category=去广告
-#!date=2026-12-27 01:38
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Mitm]
 hostname = web-mmap-pay.line.me,  a.line.me, ad.line-scdn.net, w.line.me, gw.line.naver.jp, lan.line.me, buy.line.me, crs-event.line.me, obs.line-scdn.net, d.line-scdn.net, obs.line-apps.com, scdn.line-apps.com, sch.line.me, static.line-scdn.net, nelo2-col.linecorp.com, uts-front.line-apps.com, cix.line-apps.com, legy.line-apps.com, ec-bot-obs.line-scdn.net

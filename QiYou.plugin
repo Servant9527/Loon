@@ -1,7 +1,7 @@
 #!name=汽油价格
 #!desc=展示当地汽油价格。Loon 无 Panel 面板，改为每天 0 点和 12 点定时运行脚本查询（结果在脚本日志/通知中查看）。
-#!category=面板
-#!date=2026-12-26 12:17
+#!tag=面板
+#!date=2026-12-27 01:41
 
 [Argument]
 省份拼音 = input, guangdong, tag=省份拼音, desc=山西省填写shanxi，陕西省填写shanxi-3

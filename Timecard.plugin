@@ -1,7 +1,7 @@
 #!name=节假日信息
 #!desc=显示距离法定节假日还有几天，节日当天早上有提醒。
-#!category=面板
-#!date=2026-12-26 18:29
+#!tag=面板
+#!date=2026-12-27 01:41
 
 [Script]
 cron "0 8 * * *" then script("https://raw.githubusercontent.com/Servant9527/Surge/main/JS%20folder/timecard.js") with tag="节假日信息", timeout=10

@@ -1,26 +1,26 @@
 #!name=百度网盘去广告
 #!desc=移除开屏广告、首页卡片广告、传输页面广告、各类弹窗，精简侧拉抽屉和我的页面。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/BaiduNetDisk.png
-#!category=去广告
-#!date=2026-12-26 18:51
+#!tag=去广告
+#!date=2026-12-27 01:41
 
 [Mitm]
 hostname =  pan.baidu.com
 
 [Rewrite]
-(?i)^https:\/\/pan\.baidu\.com\/api\/getconfig\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/api\/getconfig\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/pan\.baidu\.com\/api\/getsyscfg\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/api\/getsyscfg\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/pan\.baidu\.com\/act\/api\/activityentry\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/act\/api\/activityentry\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adv\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adv\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/pan\.baidu\.com\/api\/plugin\/get\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/api\/plugin\/get\? mock-response-body data-type=json data="{}" status-code=200
 
-(?i)^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? mock-response-body data-type=json data="{}" status-code=200
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
 response if ${url} ~= /^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\?/i then response.json.jq(".data.data |= map(select(.type != \"novel\" and .type != \"shortplay\" and .type != \"print\" and .type != \"job_hunt\"))")
