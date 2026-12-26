@@ -1,23 +1,8 @@
-#!name=QQ合集
-#!desc=QQ三合一：①QQ链接解锁 ②QQ音乐去广告 ③全民K歌去广告
-#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/QQ.png
+#!name=QQ
+#!desc=QQ合集：链接解锁+QQ音乐+全民K歌+Redirect
+#!author=Servant9527
 #!category=去广告
-#!date=2026-12-26 12:43
-
-[Rewrite]
-(?i)^https:\/\/c\.pc\.qq\.com\/middlem\.html\?pfurl=(http.*)&pfuin=.* $1 307
-(?i)^https:\/\/c\.pc\.qq\.com\/middlect\.html\?pfuin=.*&pfurl=(http.*)&gjsublevel=.* $1 307
-(?i)^https:\/\/c\.pc\.qq\.com\/middlect\.html\?iscontinue=.*pfurl=(http.*)&pfuin=.* $1 307
-(?i)^https:\/\/pingtas\.qq\.com\/webview\/pingd\?dm=c\.pc\.qq\.com&pvi=\d+&si=s\d+&url=\/middlem\.html\?pfurl%3d(http.*)%26pfuin%3d.*%26pfuin%3d.* $1 307
-(?i)^https:\/\/cgi\.connect\.qq\.com\/qqconnectopen\/get_urlinfoForQQV2\?url=(http.*) $1 307
-(?i)^https:\/\/c\.pc\.qq\.com\/index\.html\?pfurl=(http.*)&pfuin=.* $1 307
-(?i)^https:\/\/c\.pc\.qq\.com\/ios\.html\?url=(http.*)&level=.* $1 307
-(?i)^https:\/\/pingtas\.qq\.com\/webview\/pingd\?dm=c\.pc\.qq\.com&pvi=\d+&si=s\d+&url=\/ios\.html\?url%3d(http.*)%26level.*%26level.* $1 307
-(?i)^https:\/\/wallpaper-\d+\.file\.myqcloud\.com\/dsl\/ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https?:\/\/wallpaper-\d+\.file\.myqcloud\.com\/hikari\/ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/amsweb-cdn-\S+-\d+\.file\.myqcloud\.com\/video\/ad_profile\/ mock-response-body data-type=text data="{}" status-code=200
-(?i)^https:\/\/tmeadkg\.y\.qq\.com\/maproxy\/getAd$ mock-response-body data-type=text data="" status-code=404
-(?i)^https:\/\/wnsaviator\.kg\.qq\.com\/wnsaviator\/api\/v1\/transMerge\?_webcgikey=get_activity_entry$ mock-response-body data-type=text data="{}" status-code=200
+#!date=2026-12-26 22:17
 
 [Rule]
 DOMAIN,adstats.tencentmusic.com,REJECT
@@ -64,5 +49,20 @@ DOMAIN-SUFFIX,ugdtimg.com,REJECT
 IP-CIDR,47.110.187.87/32,REJECT,no-resolve
 URL-REGEX,"^http:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_k_main_page_banner\/",REJECT
 
+[Rewrite]
+(?i)^https:\/\/c\.pc\.qq\.com\/middlem\.html\?pfurl=(http.*)&pfuin=.* $1 307
+(?i)^https:\/\/c\.pc\.qq\.com\/middlect\.html\?pfuin=.*&pfurl=(http.*)&gjsublevel=.* $1 307
+(?i)^https:\/\/c\.pc\.qq\.com\/middlect\.html\?iscontinue=.*pfurl=(http.*)&pfuin=.* $1 307
+(?i)^https:\/\/pingtas\.qq\.com\/webview\/pingd\?dm=c\.pc\.qq\.com&pvi=\d+&si=s\d+&url=\/middlem\.html\?pfurl%3d(http.*)%26pfuin%3d.*%26pfuin%3d.* $1 307
+(?i)^https:\/\/cgi\.connect\.qq\.com\/qqconnectopen\/get_urlinfoForQQV2\?url=(http.*) $1 307
+(?i)^https:\/\/c\.pc\.qq\.com\/index\.html\?pfurl=(http.*)&pfuin=.* $1 307
+(?i)^https:\/\/c\.pc\.qq\.com\/ios\.html\?url=(http.*)&level=.* $1 307
+(?i)^https:\/\/pingtas\.qq\.com\/webview\/pingd\?dm=c\.pc\.qq\.com&pvi=\d+&si=s\d+&url=\/ios\.html\?url%3d(http.*)%26level.*%26level.* $1 307
+(?i)^https:\/\/wallpaper-\d+\.file\.myqcloud\.com\/dsl\/ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https?:\/\/wallpaper-\d+\.file\.myqcloud\.com\/hikari\/ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/amsweb-cdn-\S+-\d+\.file\.myqcloud\.com\/video\/ad_profile\/ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/tmeadkg\.y\.qq\.com\/maproxy\/getAd$ mock-response-body data-type=text data="" status-code=404
+(?i)^https:\/\/wnsaviator\.kg\.qq\.com\/wnsaviator\/api\/v1\/transMerge\?_webcgikey=get_activity_entry$ mock-response-body data-type=text data="{}" status-code=200
+
 [Mitm]
-hostname = pingtas.qq.com, c.pc.qq.com, cgi.connect.qq.com, wallpaper-1258344696.file.myqcloud.com, amsweb-cdn-*-1258344696.file.myqcloud.com, wnsaviator.kg.qq.com, tmeadkg.y.qq.com
+hostname = amsweb-cdn-*-1258344696.file.myqcloud.com, c.pc.qq.com, cgi.connect.qq.com, pingtas.qq.com, tmeadkg.y.qq.com, wallpaper-1258344696.file.myqcloud.com, wnsaviator.kg.qq.com

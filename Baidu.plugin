@@ -1,11 +1,8 @@
-#!name=百度合集
-#!desc=百度三合一：①百度地图去广告 ②百度网盘去广告 ③百度搜索去广告
-#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Baidu.png
+#!name=Baidu
+#!desc=百度合集：搜索+地图+网盘+网页
+#!author=Servant9527
 #!category=去广告
-#!date=2026-12-26 13:38
-
-[Script]
-http-response "(?i)^https?:\/\/(www|m)\.baidu\.com\/?($|\?from=\w{8,9})", script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/BaiduSearchHomePage_remove_ads.js, requires-body=true
+#!date=2026-12-26 22:17
 
 [Rewrite]
 response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content/i then response.json.delete("data")
@@ -30,5 +27,8 @@ response if ${url} ~= /^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\?/i th
 (?i)^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? mock-response-body data-type=text data="{}" status-code=200
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
 
+[Script]
+http-response "(?i)^https?:\/\/(www|m)\.baidu\.com\/?($|\?from=\w{8,9})", script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/BaiduSearchHomePage_remove_ads.js, requires-body=true
+
 [Mitm]
-hostname = pan.baidu.com, m.baidu.com, www.baidu.com, afd.baidu.com, newclient.map.baidu.com, yongche.baidu.com, ecom.map.baidu.com, maphotel.baidu.com
+hostname = afd.baidu.com, ecom.map.baidu.com, m.baidu.com, maphotel.baidu.com, newclient.map.baidu.com, pan.baidu.com, www.baidu.com, yongche.baidu.com
