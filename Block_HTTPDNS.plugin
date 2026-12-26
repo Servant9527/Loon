@@ -1,8 +1,8 @@
 #!name=[顶部]HTTPDNS拦截器
 #!desc=此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/Other_icon/120px/HTTPDNS.png
-#!category=顶部
-#!date=2026-10-02 13:57:49
+#!category=功能增强
+#!date=2026-12-26 13:44
 
 [Mitm]
 hostname =  appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com

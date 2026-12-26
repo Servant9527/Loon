@@ -2,12 +2,13 @@
 #!desc=移除开屏广告、弹窗、职位页面推广和各类横幅推广。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/ZhiLianZhaoPin.png
 #!category=去广告
-#!date=2026-12-26 11:42
+#!date=2026-12-26 13:44
 
 [Mitm]
 hostname =  ask.zhaopin.com, cgate.zhaopin.com
 
 [Rewrite]
+response if ${url} ~= /^https:\/\/ask\.zhaopin\.com\/plat-zqa-server\/home\/\d\.\d\.\d\/getHomeContents\?/i then response.json.delete("data.templates.data.banner")
 (?i)^https:\/\/cgate\.zhaopin\.com\/resumeapi\/resumeCheck\/positionDetailBottomTipCheck$ mock-response-body data-type=text data="{}" status-code=200
 
 (?i)^https:\/\/cgate\.zhaopin\.com\/bdp\/commercial\/queryLinkData$ mock-response-body data-type=text data="" status-code=404
@@ -16,4 +17,3 @@ hostname =  ask.zhaopin.com, cgate.zhaopin.com
 URL-REGEX,"^https:\/\/(ask|cgate)\.zhaopin\.com\/operation\/ad\/",REJECT
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
-response if ${url} ~= /^https:\/\/ask\.zhaopin\.com\/plat-zqa-server\/home\/\d\.\d\.\d\/getHomeContents\?/i then response.json.delete("data.templates.data.banner")

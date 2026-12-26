@@ -2,32 +2,12 @@
 #!desc=移除开屏广告、搜索推荐和弹窗广告，精简底栏和首页标签。移除关注推荐、文章相关推荐和信息流中的课程推广。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Keep.png
 #!category=去广告
-#!date=2026-12-26 11:42
+#!date=2026-12-26 13:44
 
 [Mitm]
 hostname =  api.gotokeep.com
 
 [Rewrite]
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/ad\/ mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/api\.gotokeep\.com\/search\/v6\/default\/keyword\/list\? mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/followPage\? mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/function\? mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/api\.gotokeep\.com\/guide-webapp\/v1\/popup\/getPopUp\? mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/api\.gotokeep\.com\/search\/v5\/hotCourse\/list$ mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/api\.gotokeep\.com\/search\/v4\/hotHashtag\/list$ mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/api\.gotokeep\.com\/search\/v4\/hotword\/list\? mock-response-body data-type=text data="{}" status-code=200
-
-[Rule]
-DOMAIN,kad.gotokeep.com,REJECT
-
-# [Body Rewrite] Loon 无直接对应，需用脚本实现:
 response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.adTimeoutReport")
 response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.spotShowReport")
 response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.adSupplementIntervalMinutes")
@@ -74,3 +54,23 @@ response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/union_
 response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/entryDetail\?/i then response.json.jq("if ((getpath([]) // {}) | has(\"data\")) then (setpath([\"data\"]; \"{}\")) else . end")
 response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/config\/v3\/basic\?/i then response.json.jq(".data.bottomBarControl.tabs |= map(select(.tabType | . == \"home\" or . == \"schedule\" or . == \"dynamic_sports\" or . == \"personal\")) | .data.homeTabs |= map(select(.type | . == \"socialTab\" or . == \"union_feed_all\" or . == \"homeRecommend\" or . == \"suitTab\" or . == \"union_feed_route\"))")
 response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/pencil-webapp\/play\/v1\/games\?/i then response.json.jq(".data.games[].microGames[] |= if .leftIcon? and .leftIcon.type == \"aiMode\" then del(.leftIcon) else . end")
+(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/ad\/ mock-response-body data-type=text data="{}" status-code=200
+
+(?i)^https:\/\/api\.gotokeep\.com\/search\/v6\/default\/keyword\/list\? mock-response-body data-type=text data="{}" status-code=200
+
+(?i)^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/followPage\? mock-response-body data-type=text data="{}" status-code=200
+
+(?i)^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/function\? mock-response-body data-type=text data="{}" status-code=200
+
+(?i)^https:\/\/api\.gotokeep\.com\/guide-webapp\/v1\/popup\/getPopUp\? mock-response-body data-type=text data="{}" status-code=200
+
+(?i)^https:\/\/api\.gotokeep\.com\/search\/v5\/hotCourse\/list$ mock-response-body data-type=text data="{}" status-code=200
+
+(?i)^https:\/\/api\.gotokeep\.com\/search\/v4\/hotHashtag\/list$ mock-response-body data-type=text data="{}" status-code=200
+
+(?i)^https:\/\/api\.gotokeep\.com\/search\/v4\/hotword\/list\? mock-response-body data-type=text data="{}" status-code=200
+
+[Rule]
+DOMAIN,kad.gotokeep.com,REJECT
+
+# [Body Rewrite] Loon 无直接对应，需用脚本实现:
