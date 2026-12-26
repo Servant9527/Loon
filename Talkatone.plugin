@@ -1,5 +1,4 @@
 #!name=Talkatone
-#!date=2026-12-26 18:49
 #!category=功能增强
 #!icon=https://cdn.jsdelivr.net/gh/zirawell/R-Store@main/Res/Icon/App/talkatone.png
 #!desc=Talkatone 日常使用模块，需进入参数编辑详细设置
@@ -90,14 +89,14 @@ DOMAIN-SUFFIX,wv.inner-active.mobi,REJECT
 DOMAIN-SUFFIX,www.googletagservices-cn.com,REJECT
 
 # 节点质量判断地址，需要特定节点代理
-DOMAIN-WILDCARD,xmpp*.tktn.be,Talkatone
+DOMAIN-WILDCARD,xmpp*.tktn.be,
 # 以下为该软件可能需要走代理的规则
-DOMAIN-SUFFIX,tktn.at,Talkatone
-DOMAIN-SUFFIX,tktn.be,Talkatone
+DOMAIN-SUFFIX,tktn.at,
+DOMAIN-SUFFIX,tktn.be,
 # 语音留言地址，一般需要代理
-DOMAIN-SUFFIX,vm.talkatone.com,Talkatone
+DOMAIN-SUFFIX,vm.talkatone.com,
 # 贴图服务地址，一般需要代理
-DOMAIN-SUFFIX,tenor.com,Talkatone
+DOMAIN-SUFFIX,tenor.com,
 
 # 以下为该软件可能需要走直连的规则
 DOMAIN-SUFFIX,agkn.com,DIRECT
