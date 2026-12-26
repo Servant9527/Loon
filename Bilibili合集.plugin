@@ -23,9 +23,7 @@ http-response ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/region\/index\? 
 http-response ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/channel\/region\/list\? requires-body=1, script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/response.bundle.js, argument=Home.Switch=""&Home.Tab=""&Home.Tab_default=""&Home.Top_left=""&Home.Top=""&Home.Top_more=""&Bottom=""&Region.Switch=""&Mine.Switch=""&Mine.iPad.Switch=""&Storage=""&LogLevel=""
 
 [Mitm]
-hostname =  grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com
-hostname = biliverse.github.io, *.mcdn.bilivideo.cn, *.bilivideo.com, *.akamaized.net, app.bilibili.com
-hostname = grpc.bilibili.com,  biliverse.github.io, app.bilibili.com, app.biliapi.net, grpc.biliapi.net
+hostname = grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, biliverse.github.io, *.mcdn.bilivideo.cn, *.bilivideo.com, *.akamaized.net, grpc.bilibili.com, app.biliapi.net
 
 [Rewrite]
 (?i)^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/list\? mock-response-body data-type=text data="{\"code\":0,\"message\":\"OK\",\"ttl\":1,\"data\":{\"max_time\":0,\"min_interval\":31536000,\"pull_interval\":31536000,\"keep_ids\":[],\"show\":[],\"list\":[{}],\"splash_request_id\":\"\"}}" status-code=200
