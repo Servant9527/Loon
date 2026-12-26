@@ -2,7 +2,7 @@
 #!desc=B站合集：去广告+Global+Redirect+Biliverse
 #!author=Servant9527
 #!category=去广告
-#!date=2026-12-26 22:49
+#!date=2026-12-26 22:50
 
 [Rule]
 DOMAIN,bsbsb.top,兜底策略
@@ -94,4 +94,4 @@ http-response ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/region\/index\? 
 http-response ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/channel\/region\/list\? requires-body=1, script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/response.bundle.js, argument=Home.Switch=""&Home.Tab=""&Home.Tab_default=""&Home.Top_left=""&Home.Top=""&Home.Top_more=""&Bottom=""&Region.Switch=""&Mine.Switch=""&Mine.iPad.Switch=""&Storage=""&LogLevel=""
 
 [Mitm]
-hostname = *.akamaized.net, *.bilivideo.com, *.mcdn.bilivideo.cn, api.biliapi.net, api.bilibili.com, api.live.bilibili.com, app.biliapi.net, app.bilibili.com, biliverse.github.io, grpc.biliapi.net, grpc.bilibili.com, line3-h5-mobile-api.biligame.com, search.bilibili.com, www.bilibili.com, i0.hdslb.com
+hostname = upos-sz-mirrorakam.akamaized.net, upos-bstar1-mirrorakam.akamaized.net, *.mcdn.bilivideo.cn, cn-hk-eq-*.bilivideo.com, upos-sz-mirror*.bilivideo.com, api.biliapi.net, api.bilibili.com, api.live.bilibili.com, app.biliapi.net, app.bilibili.com, biliverse.github.io, grpc.biliapi.net, grpc.bilibili.com, line3-h5-mobile-api.biligame.com, search.bilibili.com, www.bilibili.com, i0.hdslb.com
