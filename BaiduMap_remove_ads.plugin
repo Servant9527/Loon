@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、出行页面推广、周边页面推广、打车页面推广，精简我的页面。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/BaiduMap.png
 #!category=去广告
-#!date=2026-12-26 13:38
+#!date=2026-12-26 18:51
 
 [Rewrite]
 request if ${url} ~= /^https:\/\/afd\.baidu\.com\/afd\/entry\?action=(update|query)/i then reject_dict(200)

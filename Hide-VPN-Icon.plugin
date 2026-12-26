@@ -1,7 +1,7 @@
 #!name=隐藏VPN图标
 #!category=功能增强
 #!desc=Loon 不支持 Surge 的 hide-vpn-icon 参数（Loon [General] 无此选项，无法隐藏状态栏 VPN 图标），本插件仅作占位记录，启用无实际效果。（2026-12-26 00:49 更新）
-#!date=2026-12-26 00:49
+#!date=2026-12-26 18:51
 #!system=ios
 
 [General]

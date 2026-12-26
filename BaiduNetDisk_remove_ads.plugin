@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、首页卡片广告、传输页面广告、各类弹窗，精简侧拉抽屉和我的页面。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/BaiduNetDisk.png
 #!category=去广告
-#!date=2026-12-26 11:42
+#!date=2026-12-26 18:51
 
 [Mitm]
 hostname =  pan.baidu.com

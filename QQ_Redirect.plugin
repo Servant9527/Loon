@@ -2,7 +2,7 @@
 #!desc=解除QQ内访问非白名单之外的地址提示停止访问该页面的限制，并移除跟踪参数，使用前需要清除QQ的缓存数据。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/QQ.png
 #!category=功能解锁
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 18:51
 
 [Mitm]
 hostname =  pingtas.qq.com, c.pc.qq.com, cgi.connect.qq.com

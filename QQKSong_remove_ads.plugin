@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、歌房页面弹窗广告、消息页广告和我的页面广告。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/QQKSong.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 18:51
 
 [Mitm]
 hostname =  wallpaper-1258344696.file.myqcloud.com, amsweb-cdn-*-1258344696.file.myqcloud.com, wnsaviator.kg.qq.com, tmeadkg.y.qq.com
