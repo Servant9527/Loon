@@ -1,7 +1,7 @@
 #!name=Spotify会员解锁(>=iOS15)
 #!desc=2026.12.03 适配 Spotify 9.1.98 Nebula/Remote Config 接口，会员配置、首页与播放页去广告，集成歌词补全和双语翻译（2026-12-26 00:49 更新）
 #!category=功能增强
-#!date=2026-12-26 23:40
+#!date=2026-12-27 01:39
 #!version=2026.12.03
 
 [Rule]
@@ -10,9 +10,9 @@ DOMAIN,aet.spotify.com,REJECT
 
 [Rewrite]
 ^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service mock-response-body data-type=text data="" status-code=200
-^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon _ reject
-^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/ _ reject
-^https:\/\/.*37i9dQZF1EYkqdzj48dyYq _ reject
+^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon reject
+^https:\/\/.*-spclient\.spotify\.com(:443)?\/pam-view-service\/ reject
+^https:\/\/.*37i9dQZF1EYkqdzj48dyYq reject
 ^https:\/\/(?:[A-Za-z0-9-]+-)?spclient(?:\.wg)?\.spotify\.com(?::443)?\/(?:user-customization-service\/v1\/customize|nebula\/v1\/configuration\/attributes|remote-config-resolver\/v3\/configuration)\/?(?:\?[^#]*)?$ header-del if-none-match
 
 [Script]
