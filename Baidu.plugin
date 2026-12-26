@@ -2,7 +2,7 @@
 #!desc=百度合集：搜索+地图+网盘+网页
 #!author=Servant9527
 #!category=去广告
-#!date=2026-12-26 22:17
+#!date=2026-12-27 01:38
 
 [Rewrite]
 response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content/i then response.json.delete("data")
