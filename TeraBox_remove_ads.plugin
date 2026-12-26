@@ -1,20 +1,18 @@
 #!name=TeraBox去广告
-#!desc=移除开屏广告、应用内悬浮窗、弹窗广告及横幅广告。
+#!desc=移除开屏广告、应用内悬浮窗、弹窗广告及横幅广告。（2026-12-10 更新）（2026-12-17 21:33 更新）（2026-12-26 11:38 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/TeraBox.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
-
-[Mitm]
-hostname =  www.terabox.com
-
-[Rewrite]
-(?i)^https:\/\/www\.terabox\.com\/adx\/ mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/www\.terabox\.com\/api\/ad\/ mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/www\.terabox\.com\/api\/page\/tips\? mock-response-body data-type=text data="{}" status-code=200
-
-(?i)^https:\/\/www\.terabox\.com\/rest\/1\.0\/task\/common\/inttips\? mock-response-body data-type=text data="{}" status-code=200
+#!date=2026-12-26 11:38
 
 [Rule]
 DOMAIN,ymg-api.terabox.com,REJECT
+
+
+[Rewrite]
+(?i)^https:\/\/www\.terabox\.com\/adx\/ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/www\.terabox\.com\/api\/ad\/ mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/www\.terabox\.com\/api\/page\/tips\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/www\.terabox\.com\/rest\/1\.0\/task\/common\/inttips\? mock-response-body data-type=text data="{}" status-code=200
+
+[Mitm]
+hostname = www.terabox.com
