@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、弹窗、信息流推广、职位页面推广和各类横幅推广。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/51Job.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 11:42
 
 [Mitm]
 hostname =  appapi.51jobapp.com, cupid.51jobapp.com
@@ -25,6 +25,6 @@ hostname =  appapi.51jobapp.com, cupid.51jobapp.com
 (?i)^https:\/\/cupid\.51jobapp\.com\/launch-hub\/open\/noauth\/popUp\/getHomePagePopUp\? mock-response-body data-type=text data="{}" status-code=200
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/recommend\/job-tab-dynamic\? response-body-json-jq 'delpaths([["resultbody","adsTabFeeds"]])'
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/user-task\/user\/task\/ response-body-json-jq 'delpaths([["resultbody","availableTaskList"]])'
-(?i)^https:\/\/cupid\.51jobapp\.com\/open\/tab\/good-job\/modules\? response-body-json-jq 'delpaths([["resultbody","bannerList"]])'
+response if ${url} ~= /^https:\/\/cupid\.51jobapp\.com\/open\/noauth\/recommend\/job-tab-dynamic\?/i then response.json.delete("resultbody.adsTabFeeds")
+response if ${url} ~= /^https:\/\/cupid\.51jobapp\.com\/open\/user-task\/user\/task\//i then response.json.delete("resultbody.availableTaskList")
+response if ${url} ~= /^https:\/\/cupid\.51jobapp\.com\/open\/tab\/good-job\/modules\?/i then response.json.delete("resultbody.bannerList")

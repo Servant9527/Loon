@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、首页卡片广告、传输页面广告、各类弹窗，精简侧拉抽屉和我的页面。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/BaiduNetDisk.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 11:42
 
 [Mitm]
 hostname =  pan.baidu.com
@@ -23,4 +23,4 @@ hostname =  pan.baidu.com
 (?i)^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? mock-response-body data-type=text data="{}" status-code=200
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
-(?i)^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\? response-body-json-jq '.data.data |= map(select(.type != "novel" and .type != "shortplay" and .type != "print" and .type != "job_hunt"))'
+response if ${url} ~= /^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\?/i then response.json.jq(".data.data |= map(select(.type != \"novel\" and .type != \"shortplay\" and .type != \"print\" and .type != \"job_hunt\"))")

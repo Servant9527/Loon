@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、应用内悬浮窗、信息流推广、商品推荐、首页弹窗，精简我的页面。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/ZhuanZhuan.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 11:42
 
 [Mitm]
 hostname =  app.zhuanzhuan.com
@@ -29,13 +29,13 @@ hostname =  app.zhuanzhuan.com
 (?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getchoicegoodsinfos\? mock-response-body data-type=text data="{\"respCode\":0,\"respData\":{},\"errorMsg\":\"\",\"errMsg\":\"\"}" status-code=200
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? response-body-json-jq 'delpaths([["respData","topOpera","leftOpera"]])'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? response-body-json-jq 'delpaths([["respData","topOpera","rightOpera2"]])'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? response-body-json-jq 'delpaths([["respData","topActBanner"]])'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\? response-body-json-jq 'delpaths([["respData","bmArea"]])'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\? response-body-json-jq 'delpaths([["respData","freeMarketTabLeadPop"]])'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\? response-body-json-jq 'delpaths([["respData","topOperations"]])'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\? response-body-json-jq 'if .respData.userRed.campName == "OCD挂件" then del(.respData.userRed) else . end | .respData.infoData |= map(del(.rotateResource,.appRecommendResource,."cargoGroupCardV2"))'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$ response-body-json-jq 'walk(if type == "object" and .name == "免流量特权" then empty else . end) | del(.respData.groupList[] | select(.groupName == "活动参与" or .groupName == "金融工具"))'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ response-body-json-jq 'delpaths([["respData","bmNewInfo"]])'
-(?i)^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$ response-body-json-jq 'del(.respData.itemGroupList[].itemList[] | select(.name == "天天赚钱" or .name == "借钱")) | del(.respData.itemGroupList[] | select(.groupType == 15))'
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\?/i then response.json.delete("respData.topOpera.leftOpera")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\?/i then response.json.delete("respData.topOpera.rightOpera2")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\?/i then response.json.delete("respData.topActBanner")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzlogic\/mycontinenthomepage\?/i then response.json.delete("respData.bmArea")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\?/i then response.json.delete("respData.freeMarketTabLeadPop")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zzx\/transfer\/getConfigInfo\?/i then response.json.delete("respData.topOperations")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/v2\/zzinfoshow\/getfeedflowinfo\?/i then response.json.jq("if .respData.userRed.campName == \"OCD挂件\" then del(.respData.userRed) else . end | .respData.infoData |= map(del(.rotateResource,.appRecommendResource,.\"cargoGroupCardV2\"))")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmymoretools$/i then response.json.jq("walk(if type == \"object\" and .name == \"免流量特权\" then empty else . end) | del(.respData.groupList[] | select(.groupName == \"活动参与\" or .groupName == \"金融工具\"))")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$/i then response.json.delete("respData.bmNewInfo")
+response if ${url} ~= /^https:\/\/app\.zhuanzhuan\.com\/zz\/transfer\/getmyprofilev3$/i then response.json.jq("del(.respData.itemGroupList[].itemList[] | select(.name == \"天天赚钱\" or .name == \"借钱\")) | del(.respData.itemGroupList[] | select(.groupType == 15))")

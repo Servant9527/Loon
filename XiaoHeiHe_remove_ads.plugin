@@ -2,7 +2,7 @@
 #!desc=移除开屏广告和热点板块信息流广告
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/XiaoHeiHe.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 11:42
 
 [Mitm]
 hostname =  api.xiaoheihe.cn
@@ -11,4 +11,4 @@ hostname =  api.xiaoheihe.cn
 (?i)^https:\/\/api\.xiaoheihe\.cn\/account\/get_ads_info_v2 mock-response-body data-type=text data="{}" status-code=200
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
-(?i)^https:\/\/api\.xiaoheihe\.cn\/bbs\/app\/feeds\/news response-body-json-jq '.result.links |= map(if .content_type == 27 then del(.title, .ad_pm, .img_gif, .idea_id, .ad_report, .label, .source, .intranet_only, .ad_cm, .content_type, .PROTOCOL, .img, .ad_ratio) else . end)'
+response if ${url} ~= /^https:\/\/api\.xiaoheihe\.cn\/bbs\/app\/feeds\/news/i then response.json.jq(".result.links |= map(if .content_type == 27 then del(.title, .ad_pm, .img_gif, .idea_id, .ad_report, .label, .source, .intranet_only, .ad_cm, .content_type, .PROTOCOL, .img, .ad_ratio) else . end)")

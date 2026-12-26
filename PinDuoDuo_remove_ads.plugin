@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、底栏多多视频、会场入口、聊天页面精选推荐及推广，精简首页和个人中心。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/PinDuoDuo.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 11:42
 
 [Script]
 http-response (?i)^https:\/\/m\.pinduoduo\.net\/mdkd\/package\?from_app_scan script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/PinDuoDuo_remove_ads.js, requires-body=true
@@ -71,21 +71,21 @@ DOMAIN,meta.pinduoduo.com,REJECT
 DOMAIN,apm-a.pinduoduo.com,REJECT
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? response-body-json-jq 'delpaths([["result","dy_module","irregular_banner_dy"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? response-body-json-jq 'delpaths([["result","icon_set"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? response-body-json-jq 'delpaths([["result","search_bar_hot_query"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? response-body-json-jq 'delpaths([["result","dy_module","irregular_banner_dy"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\? response-body-json-jq '.result.bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))'
-(?i)^https:\/\/api\.pinduoduo\.com\/search\? response-body-json-jq 'delpaths([["expansion"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? response-body-json-jq 'delpaths([["monthly_card_entrance"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? response-body-json-jq 'delpaths([["personal_center_style_v2_vo"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? response-body-json-jq 'delpaths([["icon_set","icons"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? response-body-json-jq 'delpaths([["icon_set","top_personal_icons"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\? response-body-json-jq 'delpaths([["personal_banner"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\? response-body-json-jq 'delpaths([["bottom_section_list"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\? response-body-json-jq 'delpaths([["ui","bottom_section"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\? response-body-json-jq 'delpaths([["ui","live_section","float_info"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_detail_group\? response-body-json-jq 'delpaths([["data","goods_list"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/order\/ response-body-json-jq 'delpaths([["marketing_banner_vo"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/order\/ response-body-json-jq 'delpaths([["shipping","banner_above_recommend"]])'
-(?i)^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/order_list_v4\? response-body-json-jq '.orders |= map(.order_buttons |= map(del(.order_growth_tip)))'
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?/i then response.json.delete("result.dy_module.irregular_banner_dy")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?/i then response.json.delete("result.icon_set")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?/i then response.json.delete("result.search_bar_hot_query")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?/i then response.json.delete("result.dy_module.irregular_banner_dy")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub\?/i then response.json.jq(".result.bottom_tabs? |= map(select(.link | IN(\"index.html\", \"chat_list.html\", \"personal.html\"))) | .result.buffer_bottom_tabs? |= map(select(.link | IN(\"index.html\", \"chat_list.html\", \"personal.html\"))) | .result.all_top_opts |= map(del(.selected_image, .image, .height, .width))")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/search\?/i then response.json.delete("expansion")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?/i then response.json.delete("monthly_card_entrance")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?/i then response.json.delete("personal_center_style_v2_vo")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?/i then response.json.delete("icon_set.icons")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?/i then response.json.delete("icon_set.top_personal_icons")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/philo\/personal\/hub\?/i then response.json.delete("personal_banner")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?/i then response.json.delete("bottom_section_list")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?/i then response.json.delete("ui.bottom_section")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/oak\/integration\/render\?/i then response.json.delete("ui.live_section.float_info")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/caterham\/v3\/query\/order_detail_group\?/i then response.json.delete("data.goods_list")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/order\//i then response.json.delete("marketing_banner_vo")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/order\//i then response.json.delete("shipping.banner_above_recommend")
+response if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\/aristotle\/order_list_v4\?/i then response.json.jq(".orders |= map(.order_buttons |= map(del(.order_growth_tip)))")

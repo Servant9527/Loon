@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、搜索推荐和弹窗广告，精简底栏和首页标签。移除关注推荐、文章相关推荐和信息流中的课程推广。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Keep.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 11:42
 
 [Mitm]
 hostname =  api.gotokeep.com
@@ -28,49 +28,49 @@ hostname =  api.gotokeep.com
 DOMAIN,kad.gotokeep.com,REJECT
 
 # [Body Rewrite] Loon 无直接对应，需用脚本实现:
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","adTimeoutReport"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","spotShowReport"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","adSupplementIntervalMinutes"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","adSupplementSwitch"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","activityBrandFeedSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","searchFeedSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","feedDetailSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","homePageFeedSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","followFeedSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedRecommendSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","activityFeedSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedFindSpotAdRequestMoment"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedSpotFixedPositionSecond"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","searchFeedSpotFixedPositionSecond"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","followFeedSpotFixedPositionSecond"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","activityFeedSpotFixedPositionSecond"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","searchFeedSpotFixedPositionThird"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedFindSpotFixedPositionSecond"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedFindSpotFixedPositionThird"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","activityFeedSpotFixedPositionInitial"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","activityFeedSpotFixedPositionThird"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedDynamicSpotPosition"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","feedDetailDynamicSpotPosition"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedRecommendDynamicSpotPosition"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","hotFeedFindDynamicSpotPosition"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","homePageFeedDynamicSpotPosition"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","followFeedDynamicSpotPosition"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","searchFeedSpotPositionDynamic"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","activityFeedSpotPositionDynamic"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","activityBrandFeedSpotPositionDynamic"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","splashAdLoadTimeLimit"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","courseAdLoadTimeLimit"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","feedAdLoadTimeLimit"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","aliHCSpotConfig"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","gdtSpotConfig"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","pugcThresholdPercent"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","pugcStepMinSeconds"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","pugcStepMaxSeconds"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","pugcPreLoadEarlySeconds"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","pugcLoadPostPreRolls"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$ response-body-json-jq 'delpaths([["data","closeConfirmButtonText"]])'
-(?i)^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/union_feed_all$ response-body-json-jq '.data.modules |= map(select(.code == "unionFeedEntry"))'
-(?i)^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/entryDetail\? response-body-json-jq 'if ((getpath([]) // {}) | has("data")) then (setpath(["data"]; "{}")) else . end'
-(?i)^https:\/\/api\.gotokeep\.com\/config\/v3\/basic\? response-body-json-jq '.data.bottomBarControl.tabs |= map(select(.tabType | . == "home" or . == "schedule" or . == "dynamic_sports" or . == "personal")) | .data.homeTabs |= map(select(.type | . == "socialTab" or . == "union_feed_all" or . == "homeRecommend" or . == "suitTab" or . == "union_feed_route"))'
-(?i)^https:\/\/api\.gotokeep\.com\/pencil-webapp\/play\/v1\/games\? response-body-json-jq '.data.games[].microGames[] |= if .leftIcon? and .leftIcon.type == "aiMode" then del(.leftIcon) else . end'
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.adTimeoutReport")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.spotShowReport")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.adSupplementIntervalMinutes")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.adSupplementSwitch")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.activityBrandFeedSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.searchFeedSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.feedDetailSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.homePageFeedSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.followFeedSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedRecommendSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.activityFeedSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedFindSpotAdRequestMoment")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedSpotFixedPositionSecond")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.searchFeedSpotFixedPositionSecond")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.followFeedSpotFixedPositionSecond")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.activityFeedSpotFixedPositionSecond")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.searchFeedSpotFixedPositionThird")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedFindSpotFixedPositionSecond")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedFindSpotFixedPositionThird")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.activityFeedSpotFixedPositionInitial")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.activityFeedSpotFixedPositionThird")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedDynamicSpotPosition")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.feedDetailDynamicSpotPosition")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedRecommendDynamicSpotPosition")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.hotFeedFindDynamicSpotPosition")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.homePageFeedDynamicSpotPosition")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.followFeedDynamicSpotPosition")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.searchFeedSpotPositionDynamic")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.activityFeedSpotPositionDynamic")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.activityBrandFeedSpotPositionDynamic")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.splashAdLoadTimeLimit")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.courseAdLoadTimeLimit")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.feedAdLoadTimeLimit")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.aliHCSpotConfig")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.gdtSpotConfig")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.pugcThresholdPercent")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.pugcStepMinSeconds")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.pugcStepMaxSeconds")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.pugcPreLoadEarlySeconds")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.pugcLoadPostPreRolls")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/op-engine-webapp\/v1\/configs$/i then response.json.delete("data.closeConfirmButtonText")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/twins\/union\/feed\/union_feed_all$/i then response.json.jq(".data.modules |= map(select(.code == \"unionFeedEntry\"))")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/twins\/v4\/feed\/entryDetail\?/i then response.json.jq("if ((getpath([]) // {}) | has(\"data\")) then (setpath([\"data\"]; \"{}\")) else . end")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/config\/v3\/basic\?/i then response.json.jq(".data.bottomBarControl.tabs |= map(select(.tabType | . == \"home\" or . == \"schedule\" or . == \"dynamic_sports\" or . == \"personal\")) | .data.homeTabs |= map(select(.type | . == \"socialTab\" or . == \"union_feed_all\" or . == \"homeRecommend\" or . == \"suitTab\" or . == \"union_feed_route\"))")
+response if ${url} ~= /^https:\/\/api\.gotokeep\.com\/pencil-webapp\/play\/v1\/games\?/i then response.json.jq(".data.games[].microGames[] |= if .leftIcon? and .leftIcon.type == \"aiMode\" then del(.leftIcon) else . end")
