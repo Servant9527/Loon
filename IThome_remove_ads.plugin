@@ -2,7 +2,7 @@
 #!desc=过滤IT之家信息流广告和文末广告，自定义移除置顶和轮播图，自定义移除项需在插件配置。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/IThome.png
 #!tag=去广告
-#!date=2026-12-27 01:41
+#!date=2026-12-27 01:46
 
 [Argument]
 removePinnedArticles = switch, false, true, tag=移除置顶文章, desc=启用后将移除置顶文章
@@ -14,5 +14,5 @@ request if ${url} ~= /^https?:\/\/dat\.ruanmei\.com\/ithome\/money\/acd\.json$/i
 [Script]
 response if ${url} ~= /^https:\/\/napi\.ithome\.com\/api\/(news\/indexv2\/iphone\/\d+|topmenu\/getfeeds\?)/i then script("https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/IThome_remove_ads.js", {${removeAllBanners}, ${removePinnedArticles}}) with tag="IT之家去广告", requires_body=true
 
-[MitM]
+[Mitm]
 hostname=napi.ithome.com, api.zuihuimai.com, dat.ruanmei.com
