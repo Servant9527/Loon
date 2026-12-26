@@ -1,0 +1,34 @@
+#!name=百度合集
+#!desc=百度三合一：①百度地图去广告 ②百度网盘去广告 ③百度搜索去广告
+#!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Baidu.png
+#!category=去广告
+#!date=2026-12-26 12:43
+
+[Script]
+http-response "(?i)^https?:\/\/(www|m)\.baidu\.com\/?($|\?from=\w{8,9})", script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/BaiduSearchHomePage_remove_ads.js, requires-body=true
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/feed\/govui\/rich_content/i then response.json.delete("data")
+response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/client\/noticebar\/get\?/i then response.json.delete("content.multi_data")
+response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/(client\/)?usersystem\/mine\/page\?/i then response.json.replace("data", "{}")
+response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads&type=user_home_new_service/i then response.json.delete("ads")
+response if ${url} ~= /^https:\/\/newclient\.map\.baidu\.com\/living\/nearby\/api\?/i then response.json.delete(["Result.cards[1]", "Result.cards[4]", "Result.cards[5]", "Result.cards[9]"])
+request if ${url} ~= /^https:\/\/afd\.baidu\.com\/afd\/entry\?action=(update|query)/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/yongche\.baidu\.com\/gomarketing\/api\/popup\/getentrancecordovaurl$/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/yongche\.baidu\.com\/goorder\/passenger\/cobuild\/pull\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/yongche\.baidu\.com\/goorder\/passenger\/operationgirdle$/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/yongche\.baidu\.com\/goorder\/passenger\/baseinfo$/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/ecom\.map\.baidu\.com\/ad-ops\/afd\/popup\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/maphotel\.baidu\.com\/hotel\/goextranet\/activity\/detail\?/i then reject_dict(200)
+response if ${url} ~= /^https:\/\/pan\.baidu\.com\/feed\/kingkongdistrict\?/i then response.json.jq(".data.data |= map(select(.type != \"novel\" and .type != \"shortplay\" and .type != \"print\" and .type != \"job_hunt\"))")
+(?i)^https:\/\/pan\.baidu\.com\/api\/getconfig\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/api\/getsyscfg\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/api\/taskscore\/tasklist\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/act\/api\/activityentry\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adv\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/api\/plugin\/get\? mock-response-body data-type=text data="{}" status-code=200
+(?i)^https:\/\/pan\.baidu\.com\/recommend\/query\/list\? mock-response-body data-type=text data="{}" status-code=200
+# [Body Rewrite] Loon 无直接对应，需用脚本实现:
+
+[Mitm]
+hostname = pan.baidu.com, m.baidu.com, www.baidu.com
