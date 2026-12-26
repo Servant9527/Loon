@@ -2,7 +2,7 @@
 #!desc=移除开屏广告、各类广告横幅、各类信息流广告、各类弹窗推广、各类浮窗、我的页面广告。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/AutoHome.png
 #!category=去广告
-#!date=2026-10-02 13:57:49
+#!date=2026-12-26 18:11
 
 [Script]
 http-response (?i)^https:\/\/news\.app\.autohome\.com\.cn\/news_v\d+(?:\.\d+){2}\/news\/homenavigation script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/AutoHome_remove_ads.js, requires-body=true
