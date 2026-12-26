@@ -2,7 +2,7 @@
 #!desc=此插件是所有去广告插件的依赖，拦截常见的HTTPDNS服务，以确保这些请求都能够在Loon的DNS框架下工作。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/Other_icon/120px/HTTPDNS.png
 #!category=功能增强
-#!date=2026-12-26 13:44
+#!date=2026-12-26 19:02
 
 [Mitm]
 hostname =  appconf.mail.163.com, msglb.91160.com, ucdc2-upaas.uc.cn, gw-cn.jiaoliuqu.com
@@ -151,7 +151,6 @@ DOMAIN,httpdns-sdk.n.netease.com,REJECT
 DOMAIN,httpdns.yunxindns.com,REJECT
 DOMAIN,lofter.httpdns.c.163.com,REJECT
 DOMAIN,music.httpdns.c.163.com,REJECT
-DOMAIN,httpdns.yunxindns.com,REJECT
 IP-CIDR,59.111.239.61/32,REJECT,no-resolve
 IP-CIDR,59.111.239.62/32,REJECT,no-resolve
 IP-CIDR,115.236.121.51/32,REJECT,no-resolve
@@ -174,7 +173,6 @@ IP-CIDR,116.85.2.41/32,REJECT,no-resolve
 IP-CIDR,116.85.3.39/32,REJECT,no-resolve
 IP-CIDR,123.207.209.142/32,REJECT,no-resolve
 IP-CIDR,139.199.240.84/32,REJECT,no-resolve
-DOMAIN,httpdns.zybang.com,REJECT
 DOMAIN,serveraddr.service.kugou.com,REJECT
 DOMAIN,twns.p2ptun.qq.com,REJECT
 DOMAIN,tp2p.kg.qq.com,REJECT
@@ -182,4 +180,3 @@ IP-CIDR,81.71.61.216/32,REJECT,no-resolve
 DOMAIN,httpdns.immomo.com,REJECT
 URL-REGEX,"^http:\/\/((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?):\d+\/httpdns\/",REJECT
 URL-REGEX,"^http:\/\/\[[0-9a-fA-F:]+\]:\d+\/httpdns\/",REJECT
-DOMAIN,httpdns.zybang.com,REJECT

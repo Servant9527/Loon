@@ -2,7 +2,7 @@
 #!desc=收录常用小程序的去广告，作者署名在插件内。
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/WeixinMiniPrograms.png
 #!category=去广告
-#!date=2026-12-26 18:51
+#!date=2026-12-26 19:02
 
 [Script]
 http-response (?i)^https:\/\/webapi\.qmai\.cn\/web\/catering\/design\/homePage-Config script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/kff.js, requires-body=true
@@ -34,8 +34,6 @@ hostname =  3pp.starbucks.com.cn, aag.enmonster.com, activity.yonghuivip.com, ad
 
 [Rewrite]
 response if ${url} ~= /^https:\/\/mcsp\.cloudpnr\.com\/api\/miniapp\/popular\/T_MINIAPP$/i then response.json.delete("data")
-response if ${url} ~= /^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$/i then response.json.delete("data")
-response if ${url} ~= /^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$/i then response.json.delete("data")
 response if ${url} ~= /^https:\/\/saas-ad\.cloudpnr\.com\/huifuad-base-api\/api\/tactics\/ad$/i then response.json.delete("data")
 response if ${url} ~= /^https:\/\/rms\.meituan\.com\/api\/v1\/rmsmina\/c\/queryShopPortalInfo\?/i then response.json.delete("data.popUpWindows")
 response if ${url} ~= /^https:\/\/chong\.qq\.com\/tws\/wxmobile\/GetProduct4App\?/i then response.json.jq("del(.respInfo.reserveProductList) | .respInfo.shortcut |= map(select(.name != \"充流量\" and .name != \"领话费券\"))")

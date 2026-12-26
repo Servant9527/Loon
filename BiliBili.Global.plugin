@@ -1,8 +1,8 @@
 #!name=哔哩哔哩全球版
 #!desc = 哔哩哔哩：全球模式\n中国站自动线路及全区搜索
 #!icon = https://cdn.jsdelivr.net/gh/Biliverse/Global@main/src/assets/icon_rounded.png
-#!category=功能解锁
-#!date=2026-12-26 18:51
+#!category=功能增强
+#!date=2026-12-26 19:02
 #!version = 0.9.3
 
 [Script]
