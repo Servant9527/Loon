@@ -2,10 +2,9 @@
 #!desc=移除开屏广告、信息流广告和帖内广告，精简侧拉抽屉及我的页面。（2026-12-16 10:28:33 更新）（2026-12-17 21:33 更新）（2026-12-26 11:38 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Tieba.png
 #!tag=去广告
-#!date=2026-12-27 01:41
+#!date=2026-12-27 01:44
 
 [Rule]
-DOMAIN,180.76.76.200,REJECT
 IP-CIDR,180.76.76.200/32,REJECT,no-resolve
 
 

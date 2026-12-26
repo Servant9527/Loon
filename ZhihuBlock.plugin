@@ -2,10 +2,9 @@
 #!desc=移除HTTPDNS和QUIC传输配置，移除开屏广告、信息流广告、回答页广告，移除回答页下的相关回答、专栏卡片及圈子卡片，移除直答页面推荐知识库和提问推荐，移除评论区评论氛围满意度调查，精简首页顶部标签及我的页面。（2026-12-16 10:08:29 更新）（2026-12-17 21:33 更新）（2026-12-26 11:38 更新）
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Zhihu.png
 #!tag=去广告
-#!date=2026-12-27 01:41
+#!date=2026-12-27 01:44
 
 [Rule]
-DOMAIN,118.89.204.198,REJECT
 IP-CIDR,118.89.204.198/32,REJECT,no-resolve
 IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve
 
