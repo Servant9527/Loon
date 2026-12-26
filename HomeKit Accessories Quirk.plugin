@@ -1,0 +1,15 @@
+#!name=HomeKit Accessories Quirk
+#!desc=Surge 官方内置模块的 Loon 版说明：部分 HomeKit 设备在标准 HTTP 请求后发送非 HTTP 数据，Surge 需改用原始 TCP 处理。Loon 自 3.5.0 起自动识别此类服务（skip-first-packet 已弃用、由 Loon 自动检测），无需额外配置；本插件将局域网与 .local 域名绕过 TUN 直连，作为最接近的等效处理。（2026-12-26 00:49 更新）
+#!date=2026-12-26 00:49
+#!category=功能增强
+#!system=ios
+
+[General]
+bypass-tun = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,*.local
+skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,*.local
+
+[Rule]
+DOMAIN-SUFFIX,local,DIRECT
+IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
