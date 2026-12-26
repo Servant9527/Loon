@@ -2,7 +2,7 @@
 #!desc=QQ合集：链接解锁+QQ音乐+全民K歌+Redirect
 #!author=Servant9527
 #!category=去广告
-#!date=2026-12-26 22:17
+#!date=2026-12-26 22:24
 
 [Rule]
 DOMAIN,adstats.tencentmusic.com,REJECT
@@ -65,4 +65,4 @@ URL-REGEX,"^http:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_k_main_page_banner\/
 (?i)^https:\/\/wnsaviator\.kg\.qq\.com\/wnsaviator\/api\/v1\/transMerge\?_webcgikey=get_activity_entry$ mock-response-body data-type=text data="{}" status-code=200
 
 [Mitm]
-hostname = amsweb-cdn-*-1258344696.file.myqcloud.com, c.pc.qq.com, cgi.connect.qq.com, pingtas.qq.com, tmeadkg.y.qq.com, wallpaper-1258344696.file.myqcloud.com, wnsaviator.kg.qq.com
+hostname = amsweb-cdn-*-1258344696.file.myqcloud.com, c.pc.qq.com, cgi.connect.qq.com, pingtas.qq.com, tmeadkg.y.qq.com, wallpaper-1258344696.file.myqcloud.com, wnsaviator.kg.qq.com, ad.tencentmusic.com, adcdn.tencentmusic.com, gdt.qq.com, huatuo.qq.com

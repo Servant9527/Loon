@@ -2,7 +2,7 @@
 #!desc=过滤淘宝开屏广告
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/Taobao.png
 #!category=去广告
-#!date=2026-12-26 18:11
+#!date=2026-12-26 22:24
 
 [Script]
 http-response (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get) script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/Taobao_remove_ads.js, requires-body=true
@@ -10,7 +10,7 @@ http-response (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloud
 http-response (?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/Taobao_remove_ads.js, requires-body=true
 
 [Mitm]
-hostname =  acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
+hostname = acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, gw.alicdn.com
 
 [Rewrite]
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(allresource|predict) mock-response-body data-type=text data="{}" status-code=200
