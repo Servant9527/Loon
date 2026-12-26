@@ -2,7 +2,7 @@
 #!desc = 哔哩哔哩：增强模式\n中国站功能增强及UI自定义
 #!icon = https://cdn.jsdelivr.net/gh/Biliverse/Enhanced@main/src/assets/icon_rounded.png
 #!category=功能增强
-#!date=2026-12-26 23:40
+#!date=2026-12-27 01:05
 #!version = 0.6.2
 
 [Script]
@@ -15,7 +15,7 @@ http-response ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/region\/index\? 
 http-response ^https?:\/\/app\.bili(bili\.com|api\.net)\/x\/v2\/channel\/region\/list\? requires-body=1, script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/response.bundle.js, argument=Home.Switch=""&Home.Tab=""&Home.Tab_default=""&Home.Top_left=""&Home.Top=""&Home.Top_more=""&Bottom=""&Region.Switch=""&Mine.Switch=""&Mine.iPad.Switch=""&Storage=""&LogLevel=""
 
 [Mitm]
-hostname =  biliverse.github.io, app.bilibili.com, app.biliapi.net, grpc.biliapi.net
+hostname = grpc.bilibili.com,  biliverse.github.io, app.bilibili.com, app.biliapi.net, grpc.biliapi.net
 
 [Rewrite]
 ^https:\/\/app\.bilibili\.com\/settings\/(?:\?[^#]*)?$ mock-response-body data-type=file data="https://gh-proxy.com/https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/home.html" status-code=200
