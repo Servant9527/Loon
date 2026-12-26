@@ -4,7 +4,7 @@
 #!category=去广告
 #!system=ios
 #!system_version=15
-#!date=2026-12-26 23:40
+#!date=2026-12-27 01:39
 
 [Script]
 http-request (?i)^https:\/\/(?:grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.community\.service\.dm\.v1\.DM\/DmSegMobile$ script-path=https://raw.githubusercontent.com/Servant9527/Loon/main/JS%20folder/Bilibili_proto_request_kokoryh.js, requires-body=true, binary-body-mode=true, timeout=10, argument=logLevel=""
